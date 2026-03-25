@@ -1,0 +1,6 @@
+export const companyData = ['name', 'address', 'name_local', 'postal_code', 'code', 'city_name', 'agency_code', 'country_id', 'web_name', 'web_page', 'notes']
+export const companyContact = ['department_name', 'phone_number', 'extension', 'mobile_number', 'contact_name', 'contact_email', 'notes']
+export const companyStamp = ['service_type']
+export const companyMarineTrafficInfo = ['marine_traffic_id', 'myship_tracking_id', 'company_finder_id']
+export const companyCommission = ['commission_percentage']
+export const companyIncentive = ['year', 'aggregator_id']

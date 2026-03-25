@@ -1,0 +1,30 @@
+/* eslint-disable */
+export const HTTP_RESPONSE_MESSAGE = {
+  CLONE: (keyword: string) => `${keyword} has been cloned successfully.`,
+  CREATE: (keyword: string) => `${keyword} has been added successfully.`,
+  UPDATE_STATUS: (keyword: string) => `${keyword} status has been updated successfully.`,
+  UPDATE: (keyword: string) => `${keyword} has been updated successfully.`,
+  REMOVE: (keyword: string) => `${keyword} has been deleted successfully.`,
+  FIND_ONE: (keyword: string) => `${keyword} has been retrieved successfully.`,
+  FIND_ALL: (keyword: string, withPagination = false, withFilters = false) =>
+    `All ${keyword} have been retrieved ${withPagination ? 'with pagination' : ''}${withPagination && withFilters ? ' and ' : ''}${withFilters ? 'with filters' : ''} successfully.`,
+  UPLOAD: (keyword: string) => `${keyword} has been uploaded successfully.`,
+  IMPORT: (keyword: string) => `${keyword} has been imported successfully.`,
+  ERROR: (keyword: string) => `Oops! Something went wrong with ${keyword}. Please try again later.`,
+  CONFLICT: (keyword: string = 'record') => `The ${keyword} you want to create already exists.`,
+  NOT_FOUND: (keyword: string) => `${keyword} not found.`,
+  BAD_REQUEST: (keyword: string) => `${keyword} is invalid.`,
+  SEND_AFFILIATE_EMAIL: "Email sent successfully to affiliate's email address",
+  LOGIN: 'Logged in successfully.',
+  LOGOUT: 'Logged out successfully.',
+  GENERATE_2FA_SECRET: '2FA secret generated successfully.',
+  SEND_2FA_SETUP_EMAIL: 'Email sent successfully to setup 2FA.',
+  AUTHENTICATE_2FA: '2FA authenticated successfully.',
+  FORGOT_PASSWORD: 'Reset password link successfully sent to your email address.',
+  RESET_PASSWORD: 'Reset password successfully.',
+  DATA_FETCHED: 'Data has been fetched successfully.',
+  SYNC: (keyword: string) => `${keyword} synced successfully.`,
+  DELETE: (keyword: string) => `${keyword} deleted successfully.`,
+  UNKILL: (keyword: string) => `${keyword} has been reactivated successfully.`,
+}
+/* eslint-enable */

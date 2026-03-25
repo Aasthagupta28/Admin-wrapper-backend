@@ -1,0 +1,75 @@
+{
+  "name": "shared-database-module",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "format": "prettier --write \"src/**/*.ts\"",
+    "standard-lint": "standard --fix \"src/**/*.ts\"",
+    "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
+    "check": "npm run format && npm run standard-lint && npm run lint",
+    "build": "npm run check && tsc",
+    "typeorm": "ts-node ./node_modules/typeorm/cli.js",
+    "migration:administration:create": "npm run typeorm -- migration:create ./src/databases/administration/migrations/FileName",
+    "migration:administration:show": "npm run typeorm -- migration:show -d ./src/databases/administration/ormconfig.ts",
+    "migration:administration:generate": "npm run typeorm -- -d ./src/databases/administration/ormconfig.ts migration:generate ./src/databases/administration/migrations/FileName",
+    "migration:administration:run": "npm run typeorm -- -d ./src/databases/administration/ormconfig.ts migration:run",
+    "migration:administration:revert": "npm run typeorm  -- -d ./src/databases/administration/ormconfig.ts migration:revert",
+    "migration:reservation:create": "npm run typeorm -- migration:create ./src/databases/reservation/migrations/FileName",
+    "migration:reservation:show": "npm run typeorm -- migration:show -d ./src/databases/reservation/ormconfig.ts",
+    "migration:reservation:generate": "npm run typeorm -- -d ./src/databases/reservation/ormconfig.ts migration:generate ./src/databases/reservation/migrations/FileName",
+    "migration:reservation:run": "npm run typeorm -- -d ./src/databases/reservation/ormconfig.ts migration:run",
+    "migration:reservation:revert": "npm run typeorm  -- -d ./src/databases/reservation/ormconfig.ts migration:revert",
+    "migration:log:create": "npm run typeorm -- migration:create ./src/databases/log/migrations/FileName",
+    "migration:log:show": "npm run typeorm -- migration:show -d ./src/databases/log/ormconfig.ts",
+    "migration:log:generate": "npm run typeorm -- -d ./src/databases/log/ormconfig.ts migration:generate ./src/databases/log/migrations/FileName",
+    "migration:log:run": "npm run typeorm -- -d ./src/databases/log/ormconfig.ts migration:run",
+    "migration:log:revert": "npm run typeorm  -- -d ./src/databases/log/ormconfig.ts migration:revert"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@nestjs/common": "^10.4.4",
+    "@nestjs/core": "^10.4.4",
+    "@nestjs/passport": "^11.0.5",
+    "@nestjs/typeorm": "^10.0.2",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.4.5",
+    "joi": "^17.13.3",
+    "passport-jwt": "^4.0.1",
+    "pg": "^8.13.0",
+    "pre-commit": "^1.2.2",
+    "ts-standard": "^12.0.2",
+    "typeorm": "^0.3.20"
+  },
+  "standard": {
+    "parser": "@typescript-eslint/parser",
+    "globals": [
+      "describe",
+      "beforeEach",
+      "it",
+      "expect"
+    ],
+    "extends": [
+      "plugin:@typescript-eslint/recommended",
+      "plugin:prettier/recommended"
+    ]
+  },
+  "pre-commit": [
+    "check"
+  ],
+  "devDependencies": {
+    "@nestjs/cli": "^10.4.5",
+    "@typescript-eslint/eslint-plugin": "^8.9.0",
+    "@typescript-eslint/parser": "^8.9.0",
+    "eslint": "^9.12.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "eslint-plugin-security": "^3.0.1",
+    "eslint-plugin-spellcheck": "^0.0.20",
+    "ts-node": "^10.9.2",
+    "typeorm": "^0.3.20",
+    "typescript": "^5.7.3"
+  }
+}

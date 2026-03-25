@@ -1,0 +1,39 @@
+image: atlassian/default-image:latest
+
+pipelines:
+  branches:
+    develop:
+      - step:
+          size: 4x
+          runtime:
+            cloud:
+              atlassian-ip-ranges: true
+          deployment: staging
+          name: Deploy Admin Panel Backend Micro-service (develop)
+          script:
+            - echo "Runner IP Address:"
+            - curl -s ifconfig.me
+            - curl https://ipinfo.io
+            - echo "Fetching detailed IP information"
+            - curl https://ipinfo.io/json
+            - sudo apt-get update || true
+            - sudo apt-get install -y sshpass
+            - sshpass -p $STAGING_SERVER_PASSWORD ssh -vvv -o LogLevel=DEBUG3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null $STAGING_SERVER_USERNAME@$STAGING_SERVER_IP "cd /home/ubuntu/release && bash -x ./$STAGING_DEPLOY_SCRIPT"
+      # - step:
+      #     name: Auto Transition Jira Tickets
+      #     script:
+      #       - COMMIT_MESSAGE=`git log --format=%B -n 1 $BITBUCKET_COMMIT`
+      #       - echo $COMMIT_MESSAGE
+      #       - ISSUE_KEYS=$(echo "$COMMIT_MESSAGE" | grep -oEi '[A-Z]+-[0-9]+' | sort -u)
+      #       - echo "Detected Jira issues:"
+      #       - echo "$ISSUE_KEYS"
+      #       - |
+      #         for ISSUE in $ISSUE_KEYS; do
+      #           echo "Transitioning $ISSUE to Done..."
+      #           curl -s -u "$JIRA_USER_EMAIL:$JIRA_API_TOKEN" \
+      #             -X POST \
+      #             -H "Content-Type: application/json" \
+      #             --data "{\"transition\": {\"id\": \"$JIRA_TRANSITION_ID\"}}" \
+      #             "$JIRA_BASE_URL/rest/api/3/issue/$ISSUE/transitions"
+      #           echo ""
+      #         done

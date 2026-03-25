@@ -1,0 +1,58 @@
+const COMMON_DELETE_ALLOWED_ENTITIES = [
+  'companies',
+  'vessels',
+  'vessel_marine_traffic_details',
+  'company_marine_traffic_details',
+  'vessel_services',
+  'vessel_floor_plan_categories',
+  'vessel_types',
+  'vessel_pet_options',
+  'company_contacts',
+  'ports',
+  'aggregator_ports',
+  'aggregator_port_mappings',
+  'port_amenities',
+  'points_of_interest_icons',
+  'company_stamps',
+  'port_offices',
+  'port_office_contacts',
+  'continents',
+  'countries',
+  'regions',
+  'islands',
+  'service_fee_plans',
+  'service_fee_types',
+  'service_fees',
+  'payment_banks',
+  'payment_card_types',
+  'payment_gateways',
+  'keywords',
+  'paypal_country_zones',
+  'paypal_country_transaction_fees',
+  'paypal_zone_transaction_fees',
+  'bank_transaction_fees',
+  'parent_groups',
+  'accommodations',
+  'aggregator_accommodations'
+]
+export const SOFT_DELETE_ALLOWED_ENTITIES = [
+  ...COMMON_DELETE_ALLOWED_ENTITIES,
+  'vessel_photo_categories',
+  'vessel_video_categories',
+  'vehicles',
+  'fuel_types',
+  'car_rental_vehicle_types',
+  'passenger_types',
+  'cancellation_rules'
+]
+
+export const HARD_DELETE_ALLOWED_ENTITIES = [
+  ...COMMON_DELETE_ALLOWED_ENTITIES,
+  'facilities',
+  'auto_description',
+  'groups',
+  'aggregator_vehicles',
+  'vehicles',
+  'cancellation_rules',
+  'group_keyword_definition'
+]

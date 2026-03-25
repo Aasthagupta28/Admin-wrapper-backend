@@ -1,0 +1,5 @@
+export { PortOfficeArrivalIslands } from './port-office-arrival-islands.entity'
+export { PortOfficeArrivalRegions } from './port-office-arrival-regions.entity'
+export { PortOfficeCompanies } from './port-office-companies.entity'
+export { PortOfficeVessels } from './port-office-vessels.entity'
+export { PortOffices } from './port-offices.entity'

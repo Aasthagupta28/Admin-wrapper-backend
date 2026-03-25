@@ -1,0 +1,12 @@
+export { CompanyContacts } from '../company-contacts/company-contacts.entity'
+export { CompanyPhotoCategories } from '../company-photo-categories/company-photo-categories.entity'
+export { CompanyStamps } from '../company-stamps/company-stamps.entity'
+export { AggregatorCompanies } from './aggregator-companies.entity'
+export { AggregatorCompanyMappings } from './aggregator-company-mappings.entity'
+export { Companies } from './companies.entity'
+export { CompanyCommissions } from './company-commissions.entity'
+export { CompanyIncentives } from './company-incentives.entity'
+export { CompanyMarineTrafficDetails } from './company-marine-traffic-details.entity'
+export { CompanyMl } from './company-ml.entity'
+export { CompanyTicketFlags } from './company-ticket-flags.entity'
+export { CompanyWebCheckInDetails } from './company-webcheckin-details.entity' // eslint-disable-line
