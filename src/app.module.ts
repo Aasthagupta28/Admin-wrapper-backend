@@ -8,6 +8,7 @@ import { validationSchema } from 'config/validation'
 import { AppService } from './app.service'
 import { CommonModule } from './common/common.module'
 import { CompaniesModule } from './companies/companies.module'
+import { ContentManagementModule } from './content-management/content-management.module'
 import { AdministrationDatabaseModule } from 'shared-database-module/src/databases/administration/database.module'
 import { LoggerModule } from './logger/logger.module'
 import { AuthenticationModule } from './authentication/authentication.module'
@@ -23,6 +24,7 @@ import { mailConfig } from './utils/config/mail.config'
     CommonModule,
     AdministrationDatabaseModule,
     CompaniesModule,
+    ContentManagementModule,
     LoggerModule,
     AuthenticationModule,
     ConfigModule.forRoot({

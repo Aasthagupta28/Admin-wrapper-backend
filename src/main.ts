@@ -8,6 +8,8 @@ import * as cookieParser from 'cookie-parser'
 import { ResponseInterceptor } from './utils/interceptors/response.interceptor'
 import { LoggerInterceptor } from './utils/interceptors/logger.interceptor'
 import { configureCoreSwagger } from './utils/config/core-swagger.config'
+import * as express from 'express'
+import * as path from 'path'
 // Node.js v20+ has built-in crypto, no need to set it manually
 // Removed: import * as nodeCrypto from 'crypto'
 // Removed: ;(global as any).crypto = nodeCrypto
@@ -26,6 +28,7 @@ async function bootstrap () {
 
   const cookieSecret = configService.get<string>('COOKIE_SECRET') // Use a default if not set
   app.use(cookieParser(cookieSecret)) //eslint-disable-line
+  app.use('/uploads', express.static(path.resolve(process.cwd(), 'public')))
   /**
    * Logger => setup the logger to be used globally in overall application
    */
